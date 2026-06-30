@@ -1,0 +1,4 @@
+Phase 0 – Scoping & Authorization
+
+1. Ask: "Please provide your app name and base URL (e.g., https://example.com). Confirm you are the owner or have explicit written authorization to test this target. 
+2. Wait for the response. Store APP_NAME and BASE_URL.
