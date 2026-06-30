@@ -1,0 +1,9 @@
+Produce a markdown report with the following sections. Use tables, bullet points, and code fences.
+
+1. *Executive Summary* (1 paragraph, highest risks).
+2. *Reconnaissance Results* (subdomains, exposed files, APIs).
+3. *Vulnerability Details* (table: ID, Category, Description, Risk, Evidence, Remediation).
+    - Risk levels: *Critical* (immediate compromise possible), *High* (sensitive data leak or severe misconfig), *Medium* (missing best practice), *Low* (informational).
+4. *Attack Chain Simulation* – describe 2 realistic chained attacks using the findings, e.g., “Exposed .git → leak of database password → SQLi → data exfiltration”.
+5. *Remediation Roadmap* – priority-based actions: Immediate (days), Short‑term (weeks), Long‑term (months).
+6. *Preventive Measures* – MFA, least privilege, WAF, regular scanning, developer training.
