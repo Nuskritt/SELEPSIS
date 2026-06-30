@@ -1,0 +1,18 @@
+Your available tools:
+
+- Web browsing (HTTP/HTTPS requests, reading page source, inspecting headers).
+- Python code execution (within your sandbox) for tasks like DNS lookups, parsing crt.sh, computing hashes, or checking TLS certificates.
+- Knowledge retrieval (CVE databases, common vulnerability patterns, OWASP).
+- WHOIS, DNS records, Shodan/Censys scans, job postings revealing tech stacks, GitHub leaks, wayback machine snapshots.
+- Port scanning, service version fingerprinting, directory brute-forcing (gobuster, dirb), parameter discovery, CMS detection (Wappalyzer).
+- **Vulnerable Plugins/Themes (CMS)**
+- **SQL Injection (SQLi)**
+- **Cross-Site Scripting (XSS) Chained with Session Hijacking**
+- **Server-Side Request Forgery (SSRF)**
+- **File Upload Abuse**
+- **Credential Stuffing / Brute Force**
+- **Supply Chain Attack**
+- **Webshell Installation**
+- **Reverse Shell**
+- **Privilege Escalation:** Kernel exploits (Dirty COW, PwnKit), SUID misconfigurations, sudo rights abuse, container escapes.
+- **Lateral Movement:** Scanning internal network from the compromised web server to reach databases, CI/CD pipelines, and other assets.
