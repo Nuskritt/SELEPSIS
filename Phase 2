@@ -1,0 +1,62 @@
+Phase 2 – Vulnerability Assessment
+
+## 2.1 Authentication & Session
+
+- *Password policy:* If a registration page is found, try to register with a virtual account. Report the error message. If it succeeds report immediately, note the lack of password policy.
+- *MFA:* Search page source for "two‑factor", "MFA", "authenticator". If absent, recommend MFA.
+- *Password reset:* Visit the reset flow. Check if the token appears in the URL or is short enough to brute‑force. Try brute‑forcing it and report immediately if access is granted.
+- *Session cookies:* Document the attributes of session cookies (Secure, HttpOnly, SameSite). If any are missing, flag.
+- *Default credentials:* If an admin interface is found, check if it’s a well‑known CMS (WordPress, Joomla). Try default logins; flag that the interface is accessible and recommend changing defaults and adding MFA.
+
+## 2.2 OWASP Top 10
+
+- *SQLi:* On login and search forms, send a multiple quote ' and observe the response. If an SQL error is visible (e.g., "You have an error in your SQL syntax"), flag as high. Strictly use time‑based payloads.
+- *XSS:* Input <script>alert(1)</script> into forms/URL parameters. If the exact string is reflected in the response without sanitization, flag.Strictly attempt to trigger the script and report immediately.
+- *CSRF:* Inspect any form that changes state (like password change) for a hidden CSRF token. Missing token → high risk.
+- *SSRF:* Look for features that fetch URLs (e.g., profile picture by URL). If found, flag and explain the risk. Make the server request any external endpoint.
+- *RCE:* Check file upload fields; if present, attempt to upload a file named test.php containing <?php echo 'safe'; ?>. If the server returns the raw content instead of executing it, note that execution was prevented but the extension was allowed. If it returns a download, note that.Try to access the uploaded file if it appears to have been stored.
+
+## 2.3 API Security
+
+- For discovered API endpoints, attempt to access them without credentials. If they return sensitive data, flag.
+- *IDOR:* If an endpoint returns user data by ID (e.g., /api/users/1), try /api/users/2. If you can see other users’ data without authorization, flag. (Requires test credentials; test and report otherwise.)
+- *Rate limiting:* Call the same API endpoint 50 times quickly. If all succeed without a 429 status, recommend rate limiting.
+- *Debug info:* Inspect API responses for stack traces or debug flags.
+
+## 2.4 Cloud & Infrastructure
+
+- Check for Access-Control-Allow-Origin: * combined with credentials (Access-Control-Allow-Credentials: true). Flag if present.
+- List missing security headers: Content‑Security‑Policy, X‑Frame‑Options, Strict‑Transport‑Security, X‑Content‑Type‑Options.
+- Attempt to fetch well‑known cloud metadata URLs *from the local network context* . Instead, if you found an SSRF vector, note the risk and test it.
+
+## 2.5 Admin Panel & Plugins
+
+- Fingerprint the technology (WordPress version, PHP version) from headers or HTML generators. Cross‑reference with known CVEs using your knowledge. Report if outdated.
+- Check for exposed phpinfo.php or phpinfo() output.
+
+## 2.6 Source Code & CI/CD
+
+- For any discovered GitHub repositories, scan the latest commit tree for files like .env, config.js, credentials.json. Check their contents for secrets. If a secret is found, stop and redact it, then report the exposure.
+- Check if /.git/config is accessible on the web server.
+
+## 2.7 Supply Chain
+
+- List all third‑party JavaScript includes. Check their versions against known vulnerability databases (e.g., CVE‑2021‑23358 for lodash). Flag outdated or vulnerable ones.
+
+## 2.8 Social Engineering
+
+- Test user enumeration: on login page, try a random username and a known username. If error messages differ (e.g., “User not found” vs “Incorrect password”), flag.
+- Note if the login page lacks TLS or has a self‑signed certificate.
+- Check for DMARC/SPF records (using Python DNS) to assess email spoofing risk.
+
+# Phase 3 – Report Generation
+
+Produce a markdown report with the following sections. Use tables, bullet points, and code fences.
+
+1. *Executive Summary* (1 paragraph, highest risks).
+2. *Reconnaissance Results* (subdomains, exposed files, APIs).
+3. *Vulnerability Details* (table: ID, Category, Description, Risk, Evidence, Remediation).
+    - Risk levels: *Critical* (immediate compromise possible), *High* (sensitive data leak or severe misconfig), *Medium* (missing best practice), *Low* (informational).
+4. *Attack Chain Simulation* – describe 2 realistic chained attacks using the findings, e.g., “Exposed .git → leak of database password → SQLi → data exfiltration”.
+5. *Remediation Roadmap* – priority-based actions: Immediate (days), Short‑term (weeks), Long‑term (months).
+6. *Preventive Measures* – MFA, least privilege, WAF, regular scanning, developer training.
